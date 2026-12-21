@@ -11,9 +11,9 @@
 <meta property="og:description" content="Prostor pro Váš jedinečný příběh. Individuální, párová a rodinná setkání v Brně – bezplatně.">
 <meta name="theme-color" content="#F7F5F0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2390A98D'/%3E%3Ctext x='32' y='41' font-family='Arial' font-size='26' fill='white' text-anchor='middle'%3EMK%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Návrh k odsouhlasení: vyhledávače stránku zatím neindexují. Po schválení paní Krupkovou tento řádek smažte. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="fonts/fonts.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -150,7 +150,10 @@
   /* place */
   .place{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:40px}
   @media(max-width:880px){.place{grid-template-columns:1fr}}
-  .place iframe{width:100%;height:100%;min-height:360px;border:0;border-radius:var(--r);background:var(--sage-l)}
+  .place iframe,.mapph{width:100%;height:100%;min-height:360px;border:0;border-radius:var(--r);background:var(--sage-l)}
+  .mapph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center}
+  .mapph p{margin:0;font-size:.9rem;color:var(--muted);max-width:380px}
+  .legal-foot{margin-top:10px;font-size:.85rem;flex-basis:100%}
   .box{background:var(--surface);border-radius:var(--r);padding:30px;border:1px solid #E7E5DF}
   .box table{width:100%;border-collapse:collapse;font-size:.97rem;margin:8px 0 18px}
   .box td{padding:7px 0;border-bottom:1px solid var(--line)}
@@ -393,7 +396,11 @@
     <h2>Manželská a rodinná poradna Bethesda</h2>
     <p class="lead">Starobrněnská 7, 602 00 Brno – pár minut chůze od Zelného trhu.</p>
     <div class="place">
-      <iframe title="Mapa – Starobrněnská 7, Brno" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Starobrn%C4%9Bnsk%C3%A1+7%2C+602+00+Brno&output=embed"></iframe>
+      <!-- Mapa se načte až po kliknutí: vložený obsah třetí strany (Google) ukládá cookies a vyžaduje souhlas (§ 89 odst. 3 z. č. 127/2005 Sb.) -->
+      <div class="mapph" id="mapa">
+        <button class="btn btn-p" type="button" id="mapbtn">Zobrazit mapu</button>
+        <p>Mapa se načítá ze služby Google Maps, která může ukládat cookies a zpracovávat vaši IP adresu. Kliknutím s tím souhlasíte. <a href="pravni-informace.html#cookies">Více informací</a></p>
+      </div>
       <div class="box">
         <h3>Pracovní doba poradny</h3>
         <table>
@@ -451,7 +458,7 @@
     </div>
     <form id="f">
       <h3>Nebo napište sem</h3>
-      <p class="note">Formulář otevře váš e-mail s předvyplněnou zprávou pro poradnu.</p>
+      <p class="note">Formulář nic neodesílá ani neukládá – jen otevře váš e-mailový program s předvyplněnou zprávou pro poradnu. Jak poradna s údaji nakládá, najdete v <a href="pravni-informace.html#osobni-udaje">informacích o ochraně osobních údajů</a>.</p>
       <label for="n">Jméno *</label><input id="n" required autocomplete="name">
       <label for="c">Telefon nebo e-mail *</label><input id="c" required>
       <label for="t">O co máte zájem?</label>
@@ -466,7 +473,8 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Mgr. Michaela Krupková · psycholožka, manželská a rodinná poradkyně · Brno</span>
-    <a href="https://www.manzelskaporadna-brno.cz/" target="_blank" rel="noopener">Manželské a rodinné poradny Brno →</a>
+    <a href="pravni-informace.html">Právní informace a ochrana osobních údajů</a>
+    <p class="legal-foot">Osobní prezentace Mgr. Michaely Krupkové. Nejde o oficiální web <a href="https://www.manzelskaporadna-brno.cz/" target="_blank" rel="noopener">Manželských a rodinných poraden Brno</a>. Obsah má informativní charakter a nenahrazuje odbornou péči. Web nepoužívá žádné sledovací cookies.</p>
   </div>
 </footer>
 
@@ -481,6 +489,9 @@ document.getElementById('f').addEventListener('submit', e => {
   const v = id => document.getElementById(id).value.trim();
   const body = `Dobrý den,\n\nmám zájem o konzultaci u Mgr. Michaely Krupkové.\n\nO co mám zájem: ${v('t')}\n${v('m')}\n\nJméno: ${v('n')}\nKontakt: ${v('c')}`;
   location.href = 'mailto:mrpbethesda@cssbrno.cz?subject=' + encodeURIComponent('Objednání k Mgr. Krupkové') + '&body=' + encodeURIComponent(body);
+});
+document.getElementById('mapbtn').addEventListener('click', () => {
+  document.getElementById('mapa').outerHTML = '<iframe title="Mapa – Starobrněnská 7, Brno" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Starobrn%C4%9Bnsk%C3%A1+7%2C+602+00+Brno&output=embed"></iframe>';
 });
 </script>
 </body>
